@@ -6,9 +6,9 @@ const ToggleSwitch = function ToggleSwitch({
     color,
     id,
     title,
-    name,
+    name = "",
     checked,
-    disabled,
+    disabled = false,
     onStateChange,
 }) {
     const htmlFor = "form-" + id + "-label";
@@ -37,11 +37,6 @@ ToggleSwitch.propTypes = {
     id: PropTypes.string.isRequired,
     name: PropTypes.string,
     disabled: PropTypes.bool,
-};
-
-ToggleSwitch.defaultProps = {
-    name: "",
-    disabled: false,
 };
 
 export default ToggleSwitch;
