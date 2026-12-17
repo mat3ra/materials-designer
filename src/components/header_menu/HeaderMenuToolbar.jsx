@@ -322,7 +322,14 @@ class HeaderMenuToolbar extends React.Component {
     renderSpinner() {
         const { mdState } = this.props;
         return (
-            <Stack spacing={2} direction="row" justifyContent="end" sx={{ flex: 1 }}>
+            <Stack
+                spacing={2}
+                direction="row"
+                sx={{
+                    justifyContent: "end",
+                    flex: 1,
+                }}
+            >
                 {mdState.isLoading ? (
                     <CircularProgress color="warning" size={30} />
                 ) : (

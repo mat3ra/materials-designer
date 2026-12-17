@@ -37,13 +37,15 @@ export class ButtonActivatedMenuMaterialUI extends React.Component {
                     {title}
                 </Button>
                 <Menu
-                    MenuListProps={{ dense: true }}
                     id={id}
                     open={isOpen}
                     anchorEl={anchorEl}
                     className="button-activated-menu"
                     data-name={title + "-menu"}
                     onClick={this.handleClose}
+                    slotProps={{
+                        list: { dense: true },
+                    }}
                 >
                     {children}
                 </Menu>

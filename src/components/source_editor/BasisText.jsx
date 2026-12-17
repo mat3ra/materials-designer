@@ -86,7 +86,7 @@ class BasisText extends React.Component {
         // Using `success.main` color below b/c of https://github.com/mui/material-ui/issues/29564
         return (
             <Grid container id="basis-xyz" className={setClass("xyz", className)}>
-                <Grid item xs={12}>
+                <Grid size={12}>
                     <CodeMirror
                         ref={this.codeMirrorRef}
                         id="xyz-codemirror"
@@ -104,7 +104,7 @@ class BasisText extends React.Component {
                         checks={checks}
                     />
                 </Grid>
-                <Grid item xs={12}>
+                <Grid size={12}>
                     <Typography
                         variant="body2"
                         color={isContentValidated ? "success.main" : "error"}

@@ -79,12 +79,25 @@ class JupyterLiteTransformationDialog extends BaseJupyterLiteSessionComponent<
                         ...(theme.palette.mode === "dark" ? darkScrollbar() : null),
                     }}
                 >
-                    <Grid item xs={12} md={4} alignItems="center">
+                    <Grid
+                        size={{
+                            xs: 12,
+                            md: 4,
+                        }}
+                        sx={{
+                            alignItems: "center",
+                        }}
+                    >
                         <Typography variant="subtitle1">
                             Input Materials (<code>materials_in</code>)
                         </Typography>
                     </Grid>
-                    <Grid item xs={12} md={8}>
+                    <Grid
+                        size={{
+                            xs: 12,
+                            md: 8,
+                        }}
+                    >
                         <MaterialsSelector
                             materials={materials}
                             selectedMaterials={selectedMaterials}
@@ -95,11 +108,10 @@ class JupyterLiteTransformationDialog extends BaseJupyterLiteSessionComponent<
                         />
                     </Grid>
                     <Grid
-                        pt={0}
-                        item
-                        xs={12}
                         id="execution-cells"
+                        size={12}
                         sx={{
+                            pt: 0,
                             height: "calc(100% - 80px)",
                             overflow: "hidden",
                         }}
@@ -112,12 +124,26 @@ class JupyterLiteTransformationDialog extends BaseJupyterLiteSessionComponent<
                             {super.render()}
                         </Paper>
                     </Grid>
-                    <Grid item container xs={12} md={4} alignItems="center">
+                    <Grid
+                        container
+                        size={{
+                            xs: 12,
+                            md: 4,
+                        }}
+                        sx={{
+                            alignItems: "center",
+                        }}
+                    >
                         <Typography variant="subtitle1">
                             Output Materials (<code>materials_out</code>)
                         </Typography>
                     </Grid>
-                    <Grid item xs={12} md={8}>
+                    <Grid
+                        size={{
+                            xs: 12,
+                            md: 8,
+                        }}
+                    >
                         <MaterialsSelector
                             materials={newMaterials}
                             selectedMaterials={newMaterials}
