@@ -212,16 +212,16 @@ class MaterialsDesigner extends mix(React.Component).with(FullscreenComponentMix
                         >
                             <Grid
                                 container
-                                justifyContent="flex-start"
                                 id="materials-designer-container"
-                                sx={{ height: "100%" }}
                                 ref={this.containerRef}
+                                sx={{
+                                    justifyContent: "flex-start",
+                                    height: "100%",
+                                }}
                             >
                                 {isVisibleItemsList && (
                                     <Grid
-                                        item
-                                        // eslint-disable-next-line react/jsx-props-no-spreading
-                                        {...gridConfig[1]}
+                                        size={gridConfig[1]}
                                         sx={{
                                             borderRight: `1px solid ${theme.palette.grey[800]}`,
                                             height: "100%",
@@ -229,10 +229,11 @@ class MaterialsDesigner extends mix(React.Component).with(FullscreenComponentMix
                                         }}
                                     >
                                         <Grid
-                                            item
                                             className="materials-designer-items-list"
-                                            xs={12}
-                                            mt={0.25}
+                                            size={12}
+                                            sx={{
+                                                mt: 0.25,
+                                            }}
                                         >
                                             <ItemsList
                                                 materials={mdState.materials}
@@ -247,9 +248,7 @@ class MaterialsDesigner extends mix(React.Component).with(FullscreenComponentMix
                                 )}
                                 {isVisibleSourceEditor && (
                                     <Grid
-                                        item
-                                        // eslint-disable-next-line react/jsx-props-no-spreading
-                                        {...gridConfig[2]}
+                                        size={gridConfig[2]}
                                         sx={{
                                             borderRight: `1px solid ${theme.palette.grey[800]}`,
                                             height: "100%",
@@ -258,13 +257,23 @@ class MaterialsDesigner extends mix(React.Component).with(FullscreenComponentMix
                                         }}
                                         className="materials-designer-source-editor"
                                     >
-                                        <Grid item xs={12} mt={0.25}>
+                                        <Grid
+                                            size={12}
+                                            sx={{
+                                                mt: 0.25,
+                                            }}
+                                        >
                                             <LatticeEditor
                                                 material={globalMaterial}
                                                 onUpdate={this.props.onUpdate}
                                             />
                                         </Grid>
-                                        <Grid item xs={12} mt={0.25}>
+                                        <Grid
+                                            size={12}
+                                            sx={{
+                                                mt: 0.25,
+                                            }}
+                                        >
                                             <BasisEditor
                                                 material={globalMaterial}
                                                 onUpdate={this.props.onUpdate}
@@ -273,8 +282,12 @@ class MaterialsDesigner extends mix(React.Component).with(FullscreenComponentMix
                                     </Grid>
                                 )}
                                 {isVisibleThreeDEditorFullscreen && (
-                                    // eslint-disable-next-line react/jsx-props-no-spreading
-                                    <Grid item {...gridConfig[3]} mt={0.25}>
+                                    <Grid
+                                        size={gridConfig[3]}
+                                        sx={{
+                                            mt: 0.25,
+                                        }}
+                                    >
                                         <ThreeDEditorFullscreen
                                             editable
                                             material={globalMaterial}

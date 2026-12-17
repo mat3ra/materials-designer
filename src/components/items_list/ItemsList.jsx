@@ -198,9 +198,11 @@ class ItemsList extends React.Component {
                                     this.setState({ editedName: event.target.value })
                                 }
                                 onBlur={this.blurListItem}
-                                InputProps={{
-                                    disableUnderline: !isBeingEdited,
-                                    style: { color: "inherit" },
+                                slotProps={{
+                                    input: {
+                                        disableUnderline: !isBeingEdited,
+                                        style: { color: "inherit" },
+                                    },
                                 }}
                             />
                         }
