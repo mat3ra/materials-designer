@@ -275,7 +275,7 @@ class UploadDialog extends React.Component {
                                 {files.length > 0 ? (
                                     <DataGrid
                                         sx={{ minHeight: 300 }}
-                                        data-name="datagrid"
+                                        slotProps={{ root: { "data-name": "datagrid" } }}
                                         hideFooter
                                         rows={rows}
                                         columns={columns}
