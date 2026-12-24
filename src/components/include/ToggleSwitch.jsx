@@ -23,7 +23,7 @@ const ToggleSwitch = function ToggleSwitch({
                 checked={checked}
                 disabled={disabled}
                 onChange={onStateChange}
-                inputProps={{ "aria-label": "controlled" }}
+                slotProps={{ input: { "aria-label": "controlled" } }}
             />
         </div>
     );

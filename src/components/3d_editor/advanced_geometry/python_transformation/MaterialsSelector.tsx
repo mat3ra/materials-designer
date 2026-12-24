@@ -57,12 +57,12 @@ function MaterialsSelector(props: MaterialsSelectorProps) {
                     size="small"
                 />
             )}
-            renderTags={(value, getTagProps) =>
+            renderValue={(value, getItemProps) =>
                 value.map((option, index) => (
                     <Chip
                         size="small"
                         label={`${index}: ${option.name}`}
-                        {...getTagProps({ index })}
+                        {...getItemProps({ index })}
                     />
                 ))
             }

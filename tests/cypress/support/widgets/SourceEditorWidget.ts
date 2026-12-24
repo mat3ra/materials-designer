@@ -3,7 +3,7 @@ import Widget from "./Widget";
 
 const latticeEditorSelectors = {
     wrapper: ".crystal-lattice",
-    latticeFormTrigger: '[role="button"]',
+    latticeFormTrigger: ".MuiAccordionSummary-root",
     latticeFormBody: ".crystal-lattice-config",
     latticeOptionSelectorByNameInput: (name: string) => `input[name="${name}"]`,
     latticeOptionSelectorByNameSelect: (name: string) => `[data-tid="${name}"]`,

@@ -88,7 +88,7 @@ class InterpolateBasesDialog extends React.Component {
                 onSubmit={this.handleSubmit}
             >
                 <Grid container spacing={2}>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                         <TextField
                             fullWidth
                             id="form-number-immediate-steps"
@@ -100,15 +100,17 @@ class InterpolateBasesDialog extends React.Component {
                             onChange={(e) => {
                                 this.setState({ numberOfSteps: parseInt(e.target.value, 10) });
                             }}
-                            InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    step: 1,
+                            slotProps={{
+                                input: {
+                                    inputProps: {
+                                        min: 0,
+                                        step: 1,
+                                    },
                                 },
                             }}
                         />
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                         <TextField
                             select
                             fullWidth
@@ -124,7 +126,7 @@ class InterpolateBasesDialog extends React.Component {
                             {this.getOptions()}
                         </TextField>
                     </Grid>
-                    <Grid item xs={12}>
+                    <Grid size={12}>
                         <BasisText readOnly content={xyzContent} message={message} />
                     </Grid>
                 </Grid>
