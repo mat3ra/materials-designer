@@ -121,9 +121,9 @@ class StandataImportDialog extends React.Component<
                             ListboxProps={{
                                 style: { maxHeight: 300 },
                             }}
-                            renderOption={(props, option, { selected }) => (
+                            renderOption={({ key, ...optionProps }, option, { selected }) => (
                                 // eslint-disable-next-line react/jsx-props-no-spreading
-                                <li {...props} data-tid="select-material">
+                                <li key={key} {...optionProps} data-tid="select-material">
                                     <Checkbox
                                         icon={<CheckBoxOutlineBlank fontSize="small" />}
                                         checkedIcon={

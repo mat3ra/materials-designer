@@ -8,8 +8,8 @@ import "./stylesheets/main.css";
 import JSONSchemasInterface from "@mat3ra/esse/dist/js/esse/JSONSchemasInterface";
 import allSchemas from "@mat3ra/esse/dist/js/schemas.json";
 // eslint-disable-next-line import/no-unresolved, import/no-extraneous-dependencies
-import React from "react";
-import ReactDOM from "react-dom";
+import React, { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 
 import { MaterialsDesignerContainer } from "./MaterialsDesignerContainer";
 
@@ -20,10 +20,9 @@ JSONSchemasInterface.setSchemas(allSchemas);
  * CSS is loaded in the component using CodeMirror (eg. `Basis`).
  */
 setTimeout(() => {
-    // Store component reference in window to access it in console for debugging/tests purposes
-    // eslint-disable-next-line react/no-render-return-value
-    window.MDContainer = ReactDOM.render(
-        <MaterialsDesignerContainer />,
-        document.getElementById("root"),
+    createRoot(document.getElementById("root")).render(
+        <StrictMode>
+            <MaterialsDesignerContainer />
+        </StrictMode>,
     );
 }, 0);

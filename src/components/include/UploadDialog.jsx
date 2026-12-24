@@ -279,7 +279,6 @@ class UploadDialog extends React.Component {
                                         hideFooter
                                         rows={rows}
                                         columns={columns}
-                                        pageSize={1}
                                         style={dataGridStyle(dragging)}
                                     />
                                 ) : (

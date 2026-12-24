@@ -49,7 +49,6 @@ jobs:
         uses: ./actions/js/validate
         with:
           node-version: 20.x
-          use-legacy-peer-deps: true
 
       - name: Validate test dockerfile
         uses: ./actions/docker/validate
@@ -93,7 +92,6 @@ jobs:
           npm-token: ${{ secrets.NPM_TOKEN }}
           github-token: ${{ secrets.BOT_GITHUB_TOKEN }}
           verify-tests: false
-          npm-options: '--legacy-peer-deps'
 
       - name: Publish tests package
         uses: ./actions/js/publish
@@ -104,4 +102,3 @@ jobs:
           package-directory: ./tests
           verify-tests: false
           publish-tag: false
-          npm-options: '--legacy-peer-deps'
