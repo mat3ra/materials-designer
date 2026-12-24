@@ -6,8 +6,8 @@ const selectors = {
     uploadInput: 'input[data-name="fileapi"]',
     addButton: '[data-name="upload-button"]',
     gridFileName: (fileName: string) =>
-        `div[role="cell"][data-field="fileName"] div[title="${fileName}"]`,
-    gridFormat: (format: string) => `div[role="cell"][data-field="format"] div[title="${format}"]`,
+        `div[role="gridcell"][data-field="fileName"][title="${fileName}"]`,
+    gridFormat: (format: string) => `div[role="gridcell"][data-field="format"][title="${format}"]`,
     removeButton: (fileName: string) => `button#${fileName}-remove-button`,
     submitButton: "#defaultImportModalDialog-submit-button",
     cancelButton: "#defaultImportModalDialog-cancel-button",

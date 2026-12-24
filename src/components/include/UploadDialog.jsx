@@ -236,14 +236,22 @@ class UploadDialog extends React.Component {
                 onClose={onClose}
                 onSubmit={this.onSubmit}
             >
-                <Grid container spacing={2} alignItems="center">
-                    <Grid item xs={12}>
+                <Grid
+                    container
+                    spacing={2}
+                    sx={{
+                        alignItems: "center",
+                    }}
+                >
+                    <Grid size={12}>
                         {files.length > 0 && (
                             <Stack
                                 direction="row"
-                                alignItems="center"
-                                justifyContent="flex-end"
-                                gap={1}
+                                sx={{
+                                    alignItems: "center",
+                                    justifyContent: "flex-end",
+                                    gap: 1,
+                                }}
                             >
                                 <Button
                                     data-name="upload-button"
@@ -263,7 +271,7 @@ class UploadDialog extends React.Component {
                             </Stack>
                         )}
                     </Grid>
-                    <Grid item xs={12}>
+                    <Grid size={12}>
                         <FormControl variant="standard" sx={{ width: "100%" }}>
                             <Box
                                 id="dropzone"
@@ -275,11 +283,10 @@ class UploadDialog extends React.Component {
                                 {files.length > 0 ? (
                                     <DataGrid
                                         sx={{ minHeight: 300 }}
-                                        data-name="datagrid"
+                                        slotProps={{ root: { "data-name": "datagrid" } }}
                                         hideFooter
                                         rows={rows}
                                         columns={columns}
-                                        pageSize={1}
                                         style={dataGridStyle(dragging)}
                                     />
                                 ) : (

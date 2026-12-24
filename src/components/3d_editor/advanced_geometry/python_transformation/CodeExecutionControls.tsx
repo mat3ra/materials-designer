@@ -77,8 +77,20 @@ function CodeExecutionControls(props: CodeExecutionControlsProps) {
     const { disabled, indicator } = buttonStatusStyles[executionStatus];
 
     return (
-        <Box sx={{ display: "flex", justifyContent: "flex-end" }} gap={1}>
-            <Box sx={{ display: "flex", alignItems: "center" }} gap={1}>
+        <Box
+            sx={{
+                gap: 1,
+                display: "flex",
+                justifyContent: "flex-end",
+            }}
+        >
+            <Box
+                sx={{
+                    gap: 1,
+                    display: "flex",
+                    alignItems: "center",
+                }}
+            >
                 {statusIndicator[executionStatus]}
             </Box>
             <Button

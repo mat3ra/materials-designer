@@ -48,7 +48,7 @@ class SurfaceDialog extends React.Component {
                 onSubmit={this.handleGenerateSurface}
             >
                 <Grid container id="surface" className="surface" spacing={2}>
-                    <Grid item xs={4}>
+                    <Grid size={4}>
                         <TextField
                             data-tid="miller-h"
                             fullWidth
@@ -60,15 +60,17 @@ class SurfaceDialog extends React.Component {
                             onChange={(e) => {
                                 this.setState({ h: parseFloat(e.target.value) });
                             }}
-                            InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    step: 1,
+                            slotProps={{
+                                input: {
+                                    inputProps: {
+                                        min: 0,
+                                        step: 1,
+                                    },
                                 },
                             }}
                         />
                     </Grid>
-                    <Grid item xs={4}>
+                    <Grid size={4}>
                         <TextField
                             data-tid="miller-k"
                             fullWidth
@@ -80,15 +82,17 @@ class SurfaceDialog extends React.Component {
                             onChange={(e) => {
                                 this.setState({ k: parseFloat(e.target.value) });
                             }}
-                            InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    step: 1,
+                            slotProps={{
+                                input: {
+                                    inputProps: {
+                                        min: 0,
+                                        step: 1,
+                                    },
                                 },
                             }}
                         />
                     </Grid>
-                    <Grid item xs={4}>
+                    <Grid size={4}>
                         <TextField
                             data-tid="miller-l"
                             fullWidth
@@ -100,15 +104,17 @@ class SurfaceDialog extends React.Component {
                             onChange={(e) => {
                                 this.setState({ l: parseFloat(e.target.value) });
                             }}
-                            InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    step: 1,
+                            slotProps={{
+                                input: {
+                                    inputProps: {
+                                        min: 0,
+                                        step: 1,
+                                    },
                                 },
                             }}
                         />
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                         <TextField
                             data-tid="thickness"
                             fullWidth
@@ -120,15 +126,17 @@ class SurfaceDialog extends React.Component {
                             onChange={(e) => {
                                 this.setState({ thickness: parseFloat(e.target.value) });
                             }}
-                            InputProps={{
-                                inputProps: {
-                                    min: 1,
-                                    step: 1,
+                            slotProps={{
+                                input: {
+                                    inputProps: {
+                                        min: 1,
+                                        step: 1,
+                                    },
                                 },
                             }}
                         />
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                         <TextField
                             data-tid="vacuum-ratio"
                             fullWidth
@@ -140,16 +148,18 @@ class SurfaceDialog extends React.Component {
                             onChange={(e) => {
                                 this.setState({ vacuumRatio: parseFloat(e.target.value) });
                             }}
-                            InputProps={{
-                                inputProps: {
-                                    step: 0.01,
-                                    min: 0,
-                                    max: 0.99,
+                            slotProps={{
+                                input: {
+                                    inputProps: {
+                                        step: 0.01,
+                                        min: 0,
+                                        max: 0.99,
+                                    },
                                 },
                             }}
                         />
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                         <TextField
                             data-tid="vx"
                             fullWidth
@@ -161,15 +171,17 @@ class SurfaceDialog extends React.Component {
                             onChange={(e) => {
                                 this.setState({ vx: parseFloat(e.target.value) });
                             }}
-                            InputProps={{
-                                inputProps: {
-                                    min: 1,
-                                    step: 1,
+                            slotProps={{
+                                input: {
+                                    inputProps: {
+                                        min: 1,
+                                        step: 1,
+                                    },
                                 },
                             }}
                         />
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                         <TextField
                             data-tid="vy"
                             fullWidth
@@ -181,17 +193,25 @@ class SurfaceDialog extends React.Component {
                             onChange={(e) => {
                                 this.setState({ vy: parseFloat(e.target.value) });
                             }}
-                            InputProps={{
-                                inputProps: {
-                                    min: 1,
-                                    step: 1,
+                            slotProps={{
+                                input: {
+                                    inputProps: {
+                                        min: 1,
+                                        step: 1,
+                                    },
                                 },
                             }}
                         />
                     </Grid>
                 </Grid>
                 {message && (
-                    <Typography variant="body1" color="error" textAlign="center">
+                    <Typography
+                        variant="body1"
+                        color="error"
+                        sx={{
+                            textAlign: "center",
+                        }}
+                    >
                         {message}
                     </Typography>
                 )}

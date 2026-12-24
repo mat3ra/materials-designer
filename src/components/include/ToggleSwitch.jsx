@@ -6,9 +6,9 @@ const ToggleSwitch = function ToggleSwitch({
     color,
     id,
     title,
-    name,
+    name = "",
     checked,
-    disabled,
+    disabled = false,
     onStateChange,
 }) {
     const htmlFor = "form-" + id + "-label";
@@ -23,7 +23,7 @@ const ToggleSwitch = function ToggleSwitch({
                 checked={checked}
                 disabled={disabled}
                 onChange={onStateChange}
-                inputProps={{ "aria-label": "controlled" }}
+                slotProps={{ input: { "aria-label": "controlled" } }}
             />
         </div>
     );
@@ -37,11 +37,6 @@ ToggleSwitch.propTypes = {
     id: PropTypes.string.isRequired,
     name: PropTypes.string,
     disabled: PropTypes.bool,
-};
-
-ToggleSwitch.defaultProps = {
-    name: "",
-    disabled: false,
 };
 
 export default ToggleSwitch;

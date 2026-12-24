@@ -6,6 +6,14 @@
         "react/function-component-definition": "off",
         "@typescript-eslint/explicit-module-boundary-types": "off"
     },
+    "overrides": [
+        {
+            "files": ["*.js", "*.jsx"],
+            "rules": {
+                "react/require-default-props": ["error", { "functions": "defaultArguments" }]
+            }
+        }
+    ],
     "settings": {
         "import/resolver": {
             "node": {
