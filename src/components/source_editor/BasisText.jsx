@@ -107,7 +107,7 @@ class BasisText extends React.Component {
                 <Grid size={12}>
                     <Typography
                         variant="body2"
-                        color={isContentValidated ? "success.main" : "error"}
+                        color={isContentValidated ? "success" : "error"}
                         align="center"
                     >
                         {message}
