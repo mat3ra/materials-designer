@@ -146,7 +146,7 @@ class StandataImportDialog extends React.Component<
                     </Grid>
                     <Grid item xs={12} style={{ minHeight: 300 }}>
                         <DataGrid
-                            data-name="data-grid"
+                            slotProps={{ root: { "data-name": "data-grid" } }}
                             hideFooter
                             rows={selectedMaterials.map((material, index) => ({
                                 name: material.name,
