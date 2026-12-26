@@ -1,5 +1,5 @@
 # From https://hub.docker.com/r/cypress/browsers/tags
-FROM cypress/included:13.6.0
+FROM cypress/included:14.5.4
 
 WORKDIR /opt/test
 
