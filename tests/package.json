@@ -35,7 +35,7 @@
         "@babel/runtime-corejs3": "^7.16.8",
         "@mat3ra/eslint-config": "^2026.7.12-0",
         "@mat3ra/tede": "https://github.com/mat3ra/tede/releases/download/wip-b05b90a/tede.tgz",
-        "@mat3ra/utils": "https://github.com/mat3ra/utils/releases/download/wip-4ccee66/utils.tgz",
+        "@mat3ra/utils": "https://github.com/mat3ra/utils/releases/download/wip-93f5911/utils.tgz",
         "@types/mocha": "^10.0.1",
         "@typescript-eslint/eslint-plugin": "^5.9.1",
         "@typescript-eslint/parser": "^5.9.1",
