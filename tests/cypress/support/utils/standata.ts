@@ -1,4 +1,4 @@
-import data from "@mat3ra/standata/lib/runtime_data/materials.json";
+import data from "@mat3ra/standata/dist/js/runtime_data/materials.json";
 
 const materialConfigs = Object.values(data.filesMapByName);
 
