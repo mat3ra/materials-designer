@@ -44,11 +44,16 @@ function ExecutionCell(props: ExecutionCellProps) {
     return (
         <Accordion defaultExpanded={defaultExpanded} onChange={handleAccordionChange} elevation={6}>
             <AccordionSummary expandIcon={<IconByName name="shapes.arrow.down" sx={{ m: 1 }} />}>
-                <Grid container alignItems="center">
-                    <Grid item xs={10}>
+                <Grid
+                    container
+                    sx={{
+                        alignItems: "center",
+                    }}
+                >
+                    <Grid size={10}>
                         <Typography>{name}</Typography>
                     </Grid>
-                    <Grid item xs={2}>
+                    <Grid size={2}>
                         <CodeExecutionControls
                             executionStatus={executionStatus}
                             handleRun={handleRun}

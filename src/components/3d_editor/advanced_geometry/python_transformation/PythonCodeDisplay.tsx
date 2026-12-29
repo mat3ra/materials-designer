@@ -38,7 +38,7 @@ const PythonCodeDisplay = (props: PythonCodeDisplayProps) => {
 
     return (
         <Grid container spacing={2}>
-            <Grid item xs={12}>
+            <Grid size={12}>
                 <Box
                     id={`python-code-input-${name}`}
                     sx={{
@@ -57,8 +57,13 @@ const PythonCodeDisplay = (props: PythonCodeDisplayProps) => {
                 </Box>
             </Grid>
             {pythonOutput && (
-                <Grid item xs={12}>
-                    <Grid container justifyContent="flex-end">
+                <Grid size={12}>
+                    <Grid
+                        container
+                        sx={{
+                            justifyContent: "flex-end",
+                        }}
+                    >
                         <Button
                             id={`clear-output-${name}`}
                             color="error"
@@ -70,7 +75,12 @@ const PythonCodeDisplay = (props: PythonCodeDisplayProps) => {
                             <IconByName name="actions.delete" />
                         </Button>
                     </Grid>
-                    <Box id={`python-output-${name}`} mt={theme.spacing(1)}>
+                    <Box
+                        id={`python-output-${name}`}
+                        sx={{
+                            mt: theme.spacing(1),
+                        }}
+                    >
                         <CodeMirror
                             content={pythonOutput}
                             readOnly
@@ -83,7 +93,7 @@ const PythonCodeDisplay = (props: PythonCodeDisplayProps) => {
                     </Box>
                 </Grid>
             )}
-            <Grid item xs={12}>
+            <Grid size={12}>
                 <Box id={`pyodide-plot-target-${name}`} />
             </Grid>
         </Grid>

@@ -1,5 +1,4 @@
 /* eslint-disable react/jsx-props-no-spreading */
-import LoadingButton from "@mui/lab/LoadingButton";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
@@ -22,8 +21,10 @@ export class ActionDialog extends React.Component {
             <Dialog
                 open={show}
                 transitionDuration={0}
-                PaperProps={{ style: paperStyle }}
                 {..._.omit(this.props, "title", "show", "onClose", "onSubmit")}
+                slotProps={{
+                    paper: { style: paperStyle },
+                }}
             >
                 <DialogTitle>{this.title || title}</DialogTitle>
 
@@ -36,7 +37,7 @@ export class ActionDialog extends React.Component {
                         <Button data-name="Cancel" onClick={onClose} disabled={isLoading}>
                             Cancel
                         </Button>
-                        <LoadingButton
+                        <Button
                             data-name="Submit"
                             onClick={this.onSubmit || onSubmit}
                             disabled={isLoading}
@@ -44,7 +45,7 @@ export class ActionDialog extends React.Component {
                             loadingPosition="start"
                         >
                             Ok
-                        </LoadingButton>
+                        </Button>
                     </Stack>
                 </DialogActions>
             </Dialog>

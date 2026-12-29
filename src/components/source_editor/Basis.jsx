@@ -85,7 +85,7 @@ class BasisEditor extends React.Component {
                 </AccordionSummary>
                 <AccordionDetails>
                     <Grid container spacing={0.125} id="crystal-basis">
-                        <Grid item xs={12}>
+                        <Grid size={12}>
                             <ToggleButtonGroup
                                 id="basis-options"
                                 value={coordinateUnits}
@@ -103,7 +103,7 @@ class BasisEditor extends React.Component {
                                 {this.renderBasisUnitsLabel(Made.ATOMIC_COORD_UNITS.cartesian)}
                             </ToggleButtonGroup>
                         </Grid>
-                        <Grid item xs={12}>
+                        <Grid size={12}>
                             <BasisText
                                 content={xyzContent}
                                 checks={checks}

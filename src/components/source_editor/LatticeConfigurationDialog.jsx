@@ -145,7 +145,7 @@ class LatticeConfigurationDialog extends React.Component {
         return (
             <Box component="form" className="crystal-lattice-config">
                 <Grid container spacing={2}>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                         <TextField
                             select
                             fullWidth
@@ -159,7 +159,7 @@ class LatticeConfigurationDialog extends React.Component {
                             {this.getLatticeUnitOptions()}
                         </TextField>
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                         <TextField
                             select
                             fullWidth
@@ -173,7 +173,7 @@ class LatticeConfigurationDialog extends React.Component {
                             {this.getLatticeTypeOptions()}
                         </TextField>
                     </Grid>
-                    <Grid item xs={4}>
+                    <Grid size={4}>
                         <TextField
                             fullWidth
                             id="lattice-a-length"
@@ -186,15 +186,17 @@ class LatticeConfigurationDialog extends React.Component {
                             type="number"
                             onChange={this.handleLatticeInputChanged}
                             onFocus={(event) => event.target.select()}
-                            InputProps={{
-                                inputProps: {
-                                    min: 0.05,
-                                    step: 0.05,
+                            slotProps={{
+                                input: {
+                                    inputProps: {
+                                        min: 0.05,
+                                        step: 0.05,
+                                    },
                                 },
                             }}
                         />
                     </Grid>
-                    <Grid item xs={4}>
+                    <Grid size={4}>
                         <TextField
                             fullWidth
                             id="lattice-b-length"
@@ -207,15 +209,17 @@ class LatticeConfigurationDialog extends React.Component {
                             type="number"
                             onChange={this.handleLatticeInputChanged}
                             onFocus={(event) => event.target.select()}
-                            InputProps={{
-                                inputProps: {
-                                    min: 0.05,
-                                    step: 0.05,
+                            slotProps={{
+                                input: {
+                                    inputProps: {
+                                        min: 0.05,
+                                        step: 0.05,
+                                    },
                                 },
                             }}
                         />
                     </Grid>
-                    <Grid item xs={4}>
+                    <Grid size={4}>
                         <TextField
                             fullWidth
                             id="lattice-c-length"
@@ -228,15 +232,17 @@ class LatticeConfigurationDialog extends React.Component {
                             type="number"
                             onChange={this.handleLatticeInputChanged}
                             onFocus={(event) => event.target.select()}
-                            InputProps={{
-                                inputProps: {
-                                    min: 0.05,
-                                    step: 0.05,
+                            slotProps={{
+                                input: {
+                                    inputProps: {
+                                        min: 0.05,
+                                        step: 0.05,
+                                    },
                                 },
                             }}
                         />
                     </Grid>
-                    <Grid item xs={4}>
+                    <Grid size={4}>
                         <TextField
                             fullWidth
                             id="form-angle-b-c"
@@ -248,15 +254,17 @@ class LatticeConfigurationDialog extends React.Component {
                             value={lattice.alpha}
                             type="number"
                             onChange={this.handleLatticeInputChanged}
-                            InputProps={{
-                                inputProps: {
-                                    min: 0.05,
-                                    step: 0.05,
+                            slotProps={{
+                                input: {
+                                    inputProps: {
+                                        min: 0.05,
+                                        step: 0.05,
+                                    },
                                 },
                             }}
                         />
                     </Grid>
-                    <Grid item xs={4}>
+                    <Grid size={4}>
                         <TextField
                             fullWidth
                             id="form-angle-a-c"
@@ -268,15 +276,17 @@ class LatticeConfigurationDialog extends React.Component {
                             value={lattice.beta}
                             type="number"
                             onChange={this.handleLatticeInputChanged}
-                            InputProps={{
-                                inputProps: {
-                                    min: 0.05,
-                                    step: 0.05,
+                            slotProps={{
+                                input: {
+                                    inputProps: {
+                                        min: 0.05,
+                                        step: 0.05,
+                                    },
                                 },
                             }}
                         />
                     </Grid>
-                    <Grid item xs={4}>
+                    <Grid size={4}>
                         <TextField
                             fullWidth
                             id="form-angle-a-b"
@@ -288,15 +298,17 @@ class LatticeConfigurationDialog extends React.Component {
                             value={lattice.gamma}
                             type="number"
                             onChange={this.handleLatticeInputChanged}
-                            InputProps={{
-                                inputProps: {
-                                    min: 0.05,
-                                    step: 0.05,
+                            slotProps={{
+                                input: {
+                                    inputProps: {
+                                        min: 0.05,
+                                        step: 0.05,
+                                    },
                                 },
                             }}
                         />
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                         <TextField
                             select
                             fullWidth
@@ -310,7 +322,7 @@ class LatticeConfigurationDialog extends React.Component {
                             {this.getEditModeOptions()}
                         </TextField>
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                         <Button
                             fullWidth
                             variant="text"

@@ -108,7 +108,7 @@ class StandataImportDialog extends React.Component<
                 onSubmit={this.addMaterials}
             >
                 <Grid container spacing={2}>
-                    <Grid item xs={12}>
+                    <Grid size={12}>
                         <Autocomplete
                             multiple
                             id="materials-autocomplete"
@@ -118,12 +118,9 @@ class StandataImportDialog extends React.Component<
                             value={selectedMaterialConfigs || null}
                             getOptionLabel={(material) => material.name || "Not available"}
                             onChange={(_event, newValues) => this.handleMaterialSelect(newValues)}
-                            ListboxProps={{
-                                style: { maxHeight: 300 },
-                            }}
-                            renderOption={(props, option, { selected }) => (
+                            renderOption={({ key, ...optionProps }, option, { selected }) => (
                                 // eslint-disable-next-line react/jsx-props-no-spreading
-                                <li {...props} data-tid="select-material">
+                                <li key={key} {...optionProps} data-tid="select-material">
                                     <Checkbox
                                         icon={<CheckBoxOutlineBlank fontSize="small" />}
                                         checkedIcon={
@@ -142,11 +139,16 @@ class StandataImportDialog extends React.Component<
                                     placeholder="Select materials"
                                 />
                             )}
+                            slotProps={{
+                                listbox: {
+                                    style: { maxHeight: 300 },
+                                },
+                            }}
                         />
                     </Grid>
-                    <Grid item xs={12} style={{ minHeight: 300 }}>
+                    <Grid style={{ minHeight: 300 }} size={12}>
                         <DataGrid
-                            data-name="data-grid"
+                            slotProps={{ root: { "data-name": "data-grid" } }}
                             hideFooter
                             rows={selectedMaterials.map((material, index) => ({
                                 name: material.name,

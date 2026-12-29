@@ -62,7 +62,7 @@ export class BoundaryConditionsDialog extends React.Component {
                 onSubmit={this.handleSetBoundaryConditions}
             >
                 <Grid container spacing={2} id="boundary-conditions">
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                         <TextField
                             select
                             fullWidth
@@ -77,7 +77,7 @@ export class BoundaryConditionsDialog extends React.Component {
                             {this.getBoundaryTypeOptions()}
                         </TextField>
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                         <TextField
                             fullWidth
                             id="form-boundary-conditions-offset-a"
@@ -93,9 +93,11 @@ export class BoundaryConditionsDialog extends React.Component {
                                     boundaryOffset: parseFloat(e.target.value),
                                 })
                             }
-                            InputProps={{
-                                inputProps: {
-                                    min: 0,
+                            slotProps={{
+                                input: {
+                                    inputProps: {
+                                        min: 0,
+                                    },
                                 },
                             }}
                         />
