@@ -70,7 +70,7 @@ class SupercellDialog extends React.Component {
                         return rowOfElements.map((element, j) => {
                             const elementName = `m${i + 1}${j + 1}`;
                             return (
-                                <Grid item xs={4}>
+                                <Grid size={4}>
                                     <TextField
                                         fullWidth
                                         size="small"
@@ -83,9 +83,11 @@ class SupercellDialog extends React.Component {
                                                 [elementName]: parseFloat(e.target.value),
                                             });
                                         }}
-                                        InputProps={{
-                                            inputProps: {
-                                                step: 1,
+                                        slotProps={{
+                                            input: {
+                                                inputProps: {
+                                                    step: 1,
+                                                },
                                             },
                                         }}
                                     />
@@ -95,7 +97,13 @@ class SupercellDialog extends React.Component {
                     })}
                 </Grid>
                 {message && (
-                    <Typography variant="body1" color="error" textAlign="center">
+                    <Typography
+                        variant="body1"
+                        color="error"
+                        sx={{
+                            textAlign: "center",
+                        }}
+                    >
                         {message}
                     </Typography>
                 )}

@@ -37,7 +37,7 @@ class ExportActionDialog extends React.Component {
                 onSubmit={this.onSubmit}
             >
                 <Grid container spacing={2} id="export-dialog">
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                         <TextField
                             select
                             fullWidth
@@ -56,7 +56,7 @@ class ExportActionDialog extends React.Component {
                             </MenuItem>
                         </TextField>
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                         <TextField
                             select
                             fullWidth
