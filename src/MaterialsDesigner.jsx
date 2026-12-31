@@ -10,7 +10,6 @@ import IconButton from "@mui/material/IconButton";
 import Paper from "@mui/material/Paper";
 import ScopedCssBaseline from "@mui/material/ScopedCssBaseline";
 import setClass from "classnames";
-import { mix } from "mixwith";
 import PropTypes from "prop-types";
 import React from "react";
 
@@ -72,7 +71,11 @@ const GRID_CONFIG_BY_VISIBILITY = {
     },
 };
 
-class MaterialsDesigner extends mix(React.Component).with(FullscreenComponentMixin) {
+// The mixin's own type says that the component takes no props
+/** @type {typeof React.Component<any, any>} */
+const FullscreenComponent = FullscreenComponentMixin(React.Component);
+
+class MaterialsDesigner extends FullscreenComponent {
     constructor(props) {
         super(props);
         this.state = {
