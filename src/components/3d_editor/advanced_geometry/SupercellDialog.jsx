@@ -1,8 +1,8 @@
 import Dialog from "@mat3ra/cove/dist/mui/components/dialog/Dialog";
+import { Utils } from "@mat3ra/utils";
 import Grid from "@mui/material/Grid";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import math from "mathjs";
 import PropTypes from "prop-types";
 import React from "react";
 
@@ -27,7 +27,7 @@ class SupercellDialog extends React.Component {
     handleGenerateSupercell() {
         const { onSubmit, onHide } = this.props;
         const matrix = this.getMatrix();
-        if (math.det(matrix) === 0) {
+        if (Utils.math.det(matrix) === 0) {
             this.setState({ message: "Matrix determinant must be non-zero." });
             return;
         }
@@ -45,7 +45,7 @@ class SupercellDialog extends React.Component {
     getMatrix() {
         const { m11, m12, m13, m21, m22, m23, m31, m32, m33 } = this.state;
 
-        return math.matrix([
+        return Utils.math.matrix([
             [m11, m12, m13],
             [m21, m22, m23],
             [m31, m32, m33],
